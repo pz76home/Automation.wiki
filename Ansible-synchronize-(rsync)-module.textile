@@ -23,7 +23,7 @@ The module name "data" is defined in the source servers "server.company.com" /et
 
 <pre><code>
 [data]
-path = /var/lib/docker/volumes/wordpress_test_html/_data`
+path = /var/lib/docker/volumes/wordpress_test_html/_data
 </code></pre>
 
 The Ansible "delegate_to:" statement references the server where the play is running, though I have opted to use the Ansible  "{{ inventory_hostname }}" variable. As this variable is the hostname as defined in the ansible hosts file.
