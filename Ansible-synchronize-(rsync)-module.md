@@ -2,14 +2,14 @@ This will explain how to use the Ansible Synchronize module and also a bit about
 
 The below playbook task is a pull example, to pull data from server.company.com to the server where the play is running.
 
-` - name: Synchronize test content 
+>  - name: Synchronize test content 
     synchronize:
       mode: pull
       src: rsync://server.company.com/data
       dest: /var/lib/docker/volumes/wordpress_prod_html/_data
       recursive: yes
       delete: yes
-    delegate_to: "{{ inventory_hostname }}"`
+    delegate_to: "{{ inventory_hostname }}"> 
 
 The trick with rsyncd is the path in the "src:" statement, the path on "server.company.com" is not /data.
 
