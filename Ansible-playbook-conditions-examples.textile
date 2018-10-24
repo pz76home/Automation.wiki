@@ -22,7 +22,7 @@ The when statements indents have to be inline with the module name for the playb
     when: is_server2|bool
 </code></pre>
 
-To have when statements that are always evaluated in the playbook. Have when indent is inline with task options.
+To have when statements that are always evaluated in the playbook. Have when indent is inline with the task options.
 
 <pre><code>
   - name: Check for vSphere access parameters
