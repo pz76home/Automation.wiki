@@ -1,0 +1,31 @@
+If you want conditions that will only run specific tasks, take notice of where the "when" statements are positioned.
+The when statements indents have to be inline with the module name for the playbook to selectively run tasks, based on a true or false condition.
+
+<pre><code>
+- hosts: all
+  vars:
+    is_server1: "{{ ansible_hostname == 'server1' }}"
+    is_server2: "{{ ansible_hostname == 'server2' }}"
+    
+  tasks:
+
+  - name: set other facts
+    set_fact:
+      ip: 192.168.1.2
+      srcip: 192.168.1.3
+    when: is_server1|bool
+
+  - name: set other facts
+    set_fact:
+      ip: 192.168.2.5
+      srcip: 192.168.2.3
+    when: is_server2|bool
+</code></pre>
+
+To have when statements that are always evaluated in the playbook. Have when indent is inline with task options.
+
+<pre><code>
+  - name: Check for vSphere access parameters
+    fail: msg="Must have values for vcenter_username and vcenter_password variables"
+    when: (vcenter_username is not defined) or (vcenter_password is not defined)
+</code></pre>   
