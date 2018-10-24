@@ -27,3 +27,12 @@ path = /var/lib/docker/volumes/wordpress_test_html/_data
 </code></pre>
 
 The Ansible "delegate_to:" statement references the server where the play is running, though I have opted to use the Ansible  "{{ inventory_hostname }}" variable. As this variable is the hostname as defined in the ansible hosts file.
+
+Also if using a non-root user have a user and group with file permissions configured in /etc/rsyncd.conf
+<pre><code>
+[www-tmp]
+path = /var/www
+read only = false
+uid = admin
+gid = admin
+</code></pre>
