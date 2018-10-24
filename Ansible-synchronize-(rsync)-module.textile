@@ -30,7 +30,7 @@ The Ansible "delegate_to:" statement references the server where the play is run
 
 Also if using a non-root user, have a user and group with file permissions configured in /etc/rsyncd.conf
 <pre><code>
-[www-tmp]
+[www]
 path = /var/www
 read only = false
 uid = admin
