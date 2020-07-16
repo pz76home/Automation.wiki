@@ -1,0 +1,19 @@
+Ansible command line method via /etc/ansible/group_vars/<groupname>.yml
+
+<pre><code>
+ansible_user: .\Administrator
+ansible_password: realpassword
+ansible_port: 5986
+ansible_connection: winrm
+ansible_winrm_transport: ntlm
+ansible_winrm_server_cert_validation: ignore
+</code></pre>
+
+Ansible awx method, create a Machine credential with a password. Then create a group in the inventory and bind your hosts to that group. Add the below to the inventory group vars.
+
+<pre><code>
+ansible_port: 5986
+ansible_connection: winrm
+ansible_winrm_transport: ntlm
+ansible_winrm_server_cert_validation: ignore
+</code></pre>
